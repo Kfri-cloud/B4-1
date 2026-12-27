@@ -10,7 +10,7 @@ Linux를 처음 접하는 사람을 위한 **40시간 학습 로드맵**입니�
 
 [실습 가이드](mission/README.md) · [monitor.sh](mission/monitor.sh) · [report.sh](mission/report.sh) · [수행 내역서 양식](mission/수행내역서.md)
 
-GitHub에서 **Code → Download ZIP**을 선택하고 압축을 푼 뒤 `mission` 폴더에 미션 페이지의 `agent-app.zip`을 넣고 시작한다. 모의 데이터로 주요 동작을 확인했으며, 실제 앱 실행 결과는 실습 환경에서 검증해 수행 내역서에 기록한다.
+GitHub에서 **Code → Download ZIP**을 선택하고 압축을 푼 뒤 `mission` 폴더에 미션 페이지의 `agent-app.zip`을 넣고 시작한다. 공식 앱이 없다면 [격리 실습](mission/lab/README.md)을 따른다. [Ubuntu 실측 기록](mission/수행내역서.md)은 대체 서비스로 얻은 결과이며 공식 앱 부팅은 아직 검증하지 못했다.
 
 ## 학습 목차
 

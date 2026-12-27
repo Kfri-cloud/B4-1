@@ -4,7 +4,11 @@
 
 [수행 내역서](수행내역서.md)
 
-**검증 범위** · 아래 예시는 판독 기준이다. 실제 제출에는 4단계의 부팅 기록과 6단계의 [증거 수집기](evidence.sh)가 생성한 실측값을 [수행 내역서](수행내역서.md)에 붙인다. [운영 판단과 장애 대응](#operations)에는 각 설정을 선택한 이유를 정리했다.
+**실행 결과** · [수행 내역서](수행내역서.md)에 Ubuntu 22.04.5의 실측값을 수록했다. 대체 서비스로 시험했으며 공식 앱 자체는 검증 전이다.
+
+- 공식 앱이 없으면 [컨테이너 재현 가이드](lab/README.md)를 따른다. 이 경우 아래 VM 설치 단계는 건너뛴다.
+- 공식 앱이 있으면 아래 절차를 따른다. [증거 수집기](evidence.sh)의 출력에서 인증 정보와 개인 경로를 가린 뒤 본인 실측값으로 갱신한다.
+- [운영 판단과 장애 대응](#operations)에서 각 설정의 이유를 확인한다.
 
 Ubuntu 22.04 LTS **새 실습 VM의 로컬 콘솔**을 기준으로 한다. 기존 서버의 방화벽 규칙을 덮어쓰지 않는다. VM 스냅샷을 먼저 만들고 sudo 가능한 기존 일반 계정으로 작업한다. 매 단계의 출력은 [수행 내역서](수행내역서.md)에 기록한다.
 
@@ -254,3 +258,17 @@ AFTER   wc -l = 13
 - [Ubuntu OpenSSH 설정](https://ubuntu.com/server/docs/how-to/security/openssh-server/)
 - [Ubuntu 방화벽](https://ubuntu.com/server/docs/how-to/security/firewalls/)
 - [기초 강의와 학습 목차](https://github.com/Kfri-cloud/B4-1)
+
+
+## 8. 보너스 실습
+
+report.sh는 인자 없이 현재 파일을 집계한다. 파일명 뒤에 로그와 동일한 시간대의 시작·종료 시각을 지정하면 양쪽 경계를 포함한다. 다음은 실습 기록에서 한 행을 선택한 구간이다.
+
+```bash
+sudo -u agent-admin /opt/agent-app/bin/report.sh /var/log/agent-app/monitor.log '2026-12-27 14:22:00' '2026-12-27 14:22:10'
+sudo install -d -o agent-admin -g agent-core -m 2770 /var/log/monitor/agent-app/archive
+sudo install -o agent-dev -g agent-core -m 750 retention.sh /opt/agent-app/bin/retention.sh
+sudo -u agent-admin /opt/agent-app/bin/retention.sh --dry-run
+```
+
+[retention.sh](retention.sh)는 미리보기가 기본이다. 목록을 검토한 뒤에만 --apply로 실행한다. 수정 후 7일 이상 지난 /var/log/agent-app/*.log를 gzip으로 압축하고 무결성과 원본 일치를 확인한 뒤 원본을 제거한다. archive의 *.gz는 수정 후 30일부터 삭제한다. 파일명 끝이 .1~.9인 용량 백업은 이 정책의 대상이 아니다. 다른 프로그램이 쓰는 파일은 먼저 쓰기를 중지한다. 누락된 경로나 권한 부족은 경고와 함께 중단하며 대상이 없으면 변경 없이 종료한다.
