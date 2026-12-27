@@ -26,6 +26,8 @@ else
 fi
 
 # CPU 누적 시간을 1초 간격으로 읽는다. guest는 user/nice에 이미 포함된다.
+# awk: CPU 2~9열 합계, idle+iowait 5~6열. MEM은 Total과 Available의 2열.
+# df -P /는 2행 5열에서 %만 제거한다.
 ticks() {
     awk 'NR==1 {for(i=2;i<=9;i++) t+=$i; printf "%.0f %.0f\n",t,$5+$6}' /proc/stat
 }
