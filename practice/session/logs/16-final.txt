@@ -1,0 +1,17 @@
+2026-12-30T11:24:21+00:00
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                        
+LISTEN 0      128          0.0.0.0:20022      0.0.0.0:*    users:(("sshd",pid=3819,fd=3))
+LISTEN 0      128             [::]:20022         [::]:*    users:(("sshd",pid=3819,fd=4))
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      8            0.0.0.0:15034      0.0.0.0:*    users:(("python3",pid=4314,fd=3))
+4365 cron
+* * * * * /opt/agent-app/bin/monitor.sh
+Status: active
+660 agent-admin agent-core /var/log/agent-app/monitor.log
+Samples: 1
+CPU  avg 0.20%  min 0.20%  max 0.20%
+MEM  avg 6.90%  min 6.90%  max 6.90%
+DISK_USED  avg 2.00%  min 2.00%  max 2.00%
+monitor.sh identical
+report.sh identical
+retention.sh identical

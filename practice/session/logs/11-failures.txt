@@ -1,0 +1,9 @@
+[ERROR] Agent process missing
+absent exit=1
+    PID COMMAND
+   4304 python3 /tmp/tmp.Q3Lb6REfdq/agent_app.py
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+[OK] PID=4304
+[ERROR] TCP 15034 not listening
+closed exit=1
+No normal sample written on failure

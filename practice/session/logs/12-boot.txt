@@ -1,0 +1,18 @@
+B4-1 LAB SUBSTITUTE | Boot Sequence
+[1/5] User Account [OK]
+[2/5] Environment Variables [OK]
+[3/5] Lab key and upload directory [OK]
+[4/5] Port Availability [OK]
+[5/5] Log Permission [OK]
+Agent READY (lab substitute)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      8            0.0.0.0:15034      0.0.0.0:*    users:(("python3",pid=4314,fd=3))
+[OK] PID=4314
+[OK] TCP 15034 LISTEN
+[OK] UFW active
+CPU=0.2%
+MEM=6.9%
+DISK_USED=2%
+[OK] /var/log/agent-app/monitor.log
+normal exit=0
+[2026-12-30 11:22:09] PID:4314 CPU:0.2% MEM:6.9% DISK_USED:2%

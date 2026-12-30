@@ -1,0 +1,39 @@
+[ERROR] Agent process missing
+absent exit=1
+[OK] PID=123
+[ERROR] TCP 15034 not listening
+closed exit=1
+boundary exit=0
+[OK] PID=123
+[OK] TCP 15034 LISTEN
+[WARNING] UFW inactive
+CPU=20.0%
+MEM=10.0%
+DISK_USED=80%
+[OK] /tmp/b4-1.LRo2Jk/monitor.log
+above exit=0
+[OK] PID=123
+[OK] TCP 15034 LISTEN
+[WARNING] UFW inactive
+CPU=21.0%
+[WARNING] CPU 21.0% > 20%
+MEM=10.1%
+[WARNING] MEM 10.1% > 10%
+DISK_USED=81%
+[WARNING] DISK_USED 81% > 80%
+[OK] /tmp/b4-1.LRo2Jk/monitor.log
+[2026-12-30 11:22:54] PID:123 CPU:20.0% MEM:10.0% DISK_USED:80%
+[2026-12-30 11:22:54] PID:123 CPU:21.0% MEM:10.1% DISK_USED:81%
+Samples: 2
+CPU  avg 20.50%  min 20.00%  max 21.00%
+MEM  avg 10.05%  min 10.00%  max 10.10%
+DISK_USED  avg 80.50%  min 80.00%  max 81.00%
+before bytes=10000000 oldest=9
+after files=10 oldest=8 current_lines=1 backup1_bytes=10000000
+[OK] UFW active
+active: warnings=0
+[WARNING] CPU 21.0% > 20%
+[WARNING] MEM 10.1% > 10%
+[WARNING] DISK_USED 81% > 80%
+overwrite=second append=first,second
+PASS

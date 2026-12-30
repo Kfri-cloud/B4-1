@@ -1,0 +1,24 @@
+2026-12-30T11:22:46+00:00
+port 20022
+permitrootlogin no
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+20022/tcp                  ALLOW IN    Anywhere                  
+15034/tcp                  ALLOW IN    Anywhere                  
+20022/tcp (v6)             ALLOW IN    Anywhere (v6)             
+15034/tcp (v6)             ALLOW IN    Anywhere (v6)             
+
+uid=1000(agent-admin) gid=1002(agent-admin) groups=1002(agent-admin),1000(agent-core),1001(agent-common)
+uid=1001(agent-dev) gid=1003(agent-dev) groups=1003(agent-dev),1000(agent-core),1001(agent-common)
+uid=1002(agent-test) gid=1004(agent-test) groups=1004(agent-test),1001(agent-common)
+2750 agent-dev agent-core /opt/agent-app/bin
+2770 agent-admin agent-core /opt/agent-app/api_keys
+2770 agent-admin agent-common /opt/agent-app/upload_files
+2770 agent-admin agent-core /var/log/agent-app
+Hello Dev
+Hello Test

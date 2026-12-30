@@ -1,0 +1,15 @@
+BEFORE
+monitor.log 10000000 bytes
+oldest marker=9
+AFTER
+monitor.log 62 bytes
+monitor.log.1 10000000 bytes
+PASS total=10 oldest marker=8
+ARCHIVE /tmp/tmp.xDEBaK8y3o/logs/old.log
+EXPIRE /tmp/tmp.xDEBaK8y3o/archive/expired.gz
+[OK] --dry-run
+ARCHIVE /tmp/tmp.xDEBaK8y3o/logs/old.log
+EXPIRE /tmp/tmp.xDEBaK8y3o/archive/expired.gz
+[OK] --apply
+PASS: 8d compressed, 31d expired, fresh log preserved
+Sandbox /tmp/tmp.xDEBaK8y3o

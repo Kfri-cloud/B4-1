@@ -1,0 +1,16 @@
+/tmp/rec41/ufw-rule: parsed OK
+/etc/sudoers: parsed OK
+/etc/sudoers.d/README: parsed OK
+/etc/sudoers.d/b4-1: parsed OK
+AGENT_HOME=/opt/agent-app
+AGENT_KEY_PATH=/opt/agent-app/api_keys/t_secret.key
+AGENT_LOG_DIR=/var/log/agent-app
+AGENT_PORT=15034
+AGENT_UPLOAD_DIR=/opt/agent-app/upload_files
+640 root agent-core env.sh
+660 agent-admin agent-core api_keys/t_secret.key
+750 agent-dev agent-core bin/monitor.sh
+750 agent-dev agent-core bin/report.sh
+750 agent-dev agent-core bin/retention.sh
+agent-test: key access denied
+Status: active

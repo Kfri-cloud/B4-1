@@ -1,5 +1,7 @@
 # B4-1 직접 실습 기록
 
+[후속 실습 09~16 · 환경 변수, 앱 기동, cron 실측, 로그 관리](session/README.md)
+
 **진행 지점 · SSH와 UFW 설정, 계정 분리, 공유 파일 수정 및 보호 디렉터리 접근 거부까지 확인**
 
 Windows PowerShell에서 Docker의 Ubuntu 22.04.5 LTS 컨테이너를 실행했다. 아래는 직접 입력한 터미널 기록과 캡처 18장이다. 각 절을 펼치면 원문에서 발췌한 명령과 출력을 볼 수 있다. 프롬프트는 간략히 표시하고 개인 경로, 무관한 컨테이너, 반복 설치 메시지는 생략했다.
@@ -406,12 +408,15 @@ ls: cannot open directory '/var/log/agent-app': Permission denied
 | sshd-T 명령을 찾지 못함 | 명령과 옵션을 띄어 sshd -T로 실행했다. |
 | groupadd: invalid option | agent -common을 agent-common으로 수정했다. 이미 만든 그룹은 다시 만들 필요가 없다. |
 
-## 이어서 할 일
+## 후속 실습 현황
 
-- [x] 현재 셸에 AGENT_HOME 설정
-- [ ] env.sh에 환경 변수 5개 저장 후 agent-admin 환경에서 확인
-- [ ] 키 파일 권한과 앱 부팅 5단계, TCP 15034 수신 확인
-- [ ] monitor.sh 정상·실패 동작, 로그 누적과 순환 확인
-- [ ] agent-admin의 cron 등록 및 1~2분 전후 기록 비교
+[Codex 실행 기록과 해설](session/README.md) · 같은 b4-1 컨테이너에서 이어서 진행했다.
+
+- [x] env.sh에 환경 변수 5개 저장 및 agent-admin 확인
+- [x] 실습용 키 권한과 대체 앱 기동 5단계, 15034 수신 확인
+- [x] 정상과 장애 두 경우, 로그 누적 및 순환 확인
+- [x] cron 매분 실행 및 115초 동안 두 행 증가 확인
+- [x] 통계 구간 필터와 임시 로그 보존 정책 시험
+- [ ] 제공 앱 확보 후 공식 부팅 검사 및 실측 기록
 
 [환경 설정과 실행 가이드](../mission/README.md) · [19개 평가 문항](../mission/평가표.md)
