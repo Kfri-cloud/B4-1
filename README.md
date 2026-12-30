@@ -109,7 +109,14 @@ export로 지정한 환경 변수는 해당 셸에서 새로 실행하는 자식
 - [ ] 셸 변수와 환경 변수, PATH, .bashrc와 .profile의 차이를 정리한다.
 - [ ] 아래 환경 변수와 실습용 키를 준비한다. 일반 계정으로 앱을 실행해 부팅 검사 결과를 확인한다.
 
-17. [언제나 휴일 · 환경 변수와 export](https://www.youtube.com/watch?v=HeKTO4Fbmf4) — export와 echo로 값 설정 및 확인
+17. [KISTI 국가슈퍼컴퓨팅센터 · 리눅스 환경 변수 및 alias 설정](https://www.youtube.com/watch?v=UdUMhmcTuYA) (3분 32초) — PATH의 역할과 실행 파일을 찾는 순서
+
+미션 연습으로 아래 두 줄을 실행한다. 새 Bash에서도 `15034`가 출력되면 환경 변수가 자식 프로세스에 전달된 것이다.
+
+```bash
+export AGENT_PORT=15034
+bash -c 'echo "$AGENT_PORT"'
+```
 
 <a id="ch07"></a>
 
