@@ -1,5 +1,7 @@
 # B4-1 · 함께 공부한 Linux 실습 노트
 
+**처음 공부한다면** · [STEP 0 · TCP가 뭔가요?](basics.md#tcp) → [IP와 포트 읽기](basics.md#address) → [LISTEN과 방화벽 구분](basics.md#listen)
+
 [STUDY 작성법과 완성 예시](method.md) · [새 실습 작성 양식과 점검표](template.md)
 
 [명령어 48개 · 영어 원형과 한국어 뜻, 핵심 동작 찾기](commands.md)

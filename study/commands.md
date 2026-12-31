@@ -1,5 +1,7 @@
 # 명령어 한 줄 사전
 
+**처음 공부한다면** · [STEP 0 · TCP가 뭔가요?](basics.md#tcp) → [IP와 포트 읽기](basics.md#address) → [LISTEN과 방화벽 구분](basics.md#listen)
+
 [공부방으로 돌아가기](README.md)
 
 이름을 누르면 실제로 사용한 단계로 이동한다. 예를 들어 현재 위치가 /home/agent-dev라면 pwd는 /home/agent-dev를 출력하고 ls는 그 안의 항목을 보여 준다.

@@ -1,5 +1,7 @@
 # 1부 · 직접 입력한 명령으로 배우는 Linux
 
+**처음 공부한다면** · [STEP 0 · TCP가 뭔가요?](basics.md#tcp) → [IP와 포트 읽기](basics.md#address) → [LISTEN과 방화벽 구분](basics.md#listen)
+
 **명령어를 한 줄씩 배우는 상세 교재**
 
 - [STEP 1~5 · Docker와 SSH, 방화벽](step-a.md)
