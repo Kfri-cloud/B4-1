@@ -1,5 +1,7 @@
 # B4-1 직접 실습 기록
 
+[처음 배우기](../study/basics.md) · [명령어 사전](../study/commands.md) · [이어지는 자동화](session/README.md)
+
 **[공부 자료 · 직접 실습, 자동화 코드 해설, 복습 14문제](../study/README.md)**
 
 [후속 실습 09~16 · 환경 변수, 앱 기동, cron 실측, 로그 관리](session/README.md)

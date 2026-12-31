@@ -1,5 +1,7 @@
 # 2부 · Codex가 실행한 자동 점검을 직접 읽기
 
+[스크립트 기호 읽기](symbols.md#bash) · [실제 로그 읽기](trace.md#numbers) · [공부방](README.md)
+
 **명령어를 한 줄씩 배우는 상세 교재**
 
 - [STEP 10~13 · 환경 변수와 모니터링](step-c.md)

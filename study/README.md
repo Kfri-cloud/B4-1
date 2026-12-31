@@ -1,45 +1,113 @@
-# B4-1 · 함께 공부한 Linux 실습 노트
+# B4-1　/　Linux 실습 공부방
 
-**처음 공부한다면** · [STEP 0 · TCP가 뭔가요?](basics.md#tcp) → [IP와 포트 읽기](basics.md#address) → [LISTEN과 방화벽 구분](basics.md#listen)
+**처음 읽는다면**　[STEP 0-1 · TCP가 왜 필요할까?](basics.md#tcp)
 
-[STUDY 작성법과 완성 예시](method.md) · [새 실습 작성 양식과 점검표](template.md)
+이미 입력해 본 명령이라도 결과를 예상하고 이유를 말할 수 있는지 확인해 보자. STEP 1부터 각 단계의 질문을 먼저 읽고 **정답 확인**을 눌러 비교하면 된다.
 
-[명령어 48개 · 영어 원형과 한국어 뜻, 핵심 동작 찾기](commands.md)
+> [!TIP]
+> **지금 휴대폰이라면** [실제 출력으로 풀어보는 세 가지 상황](trace.md)부터 읽어도 된다. 터미널이나 설치 파일이 필요 없다.
 
-**네트워크 개념 먼저 보기** · [IP와 포트](step-a.md#s1-1) → [SSH](step-a.md#s4-1) → [TCP와 LISTEN](step-a.md#s4-2) → [방화벽과 실제 연결](step-a.md#s5-1)
+## 필요한 곳으로 바로 가기
 
-**명령어를 한 줄씩 배우는 상세 교재**
+| 찾는 내용 | 바로가기 |
+|---|---|
+| 이름의 영어 뜻 | [명령어 48개](commands.md) |
+| `-p`, `$?`, `>>` 같은 표기 | [옵션과 기호 찾아보기](symbols.md) |
+| Docker와 VM 중 어떤 절차를 따를까? | [환경 선택](trace.md#where) |
+| 직접 해 본 일 | [오류 노트](hands-on.md) · [사진 18장](../practice/README.md) |
+| 자동화 실습 | [코드 해설](automation.md) · [실행 원문과 재생 화면 8장](../practice/session/README.md) |
+| 시험 전 | [복습 14문제](quiz.md) · [19문항별 근거](review.md) · [발표 대본](../mission/발표.md) |
 
-- [STEP 1~5 · Docker와 SSH, 방화벽](step-a.md)
-- [STEP 6~9 · 계정과 권한](step-b.md)
-- [STEP 10~13 · 환경 변수와 모니터링](step-c.md)
-- [STEP 14~16 · cron과 로그](step-d.md)
-- [STEP 9-9 · 실제 사용자별 접근 권한 테스트](step-b.md#s9-9)
+## 전체 순서
 
-처음에는 `root@…:/#`가 무엇인지 확인했다. 마지막에는 앱이 정상인지 매분 검사하고 그 결과를 파일에 쌓았다. 그 사이에 쓴 명령을 **무엇을 확인하려고 썼는지** 중심으로 복습한다.
+**기초 → 환경 → 권한 → 앱 점검 → 자동 기록**
 
-## 휴대폰으로 읽는 순서
+### 00　첫 실습 전에 알아둘 말
 
-### [1부 · 직접 입력한 명령과 오류 노트](hands-on.md)
+[STEP 0-1 · TCP란 무엇이고 왜 필요할까?](basics.md#tcp)
 
-PowerShell과 Ubuntu 구분 → nano 저장 → SSH와 방화벽 → 계정과 그룹 → SetGID와 ACL → 실제 오타 7가지
+[STEP 0-2 · 내 PC 한 대에서 누가 누구에게 연결할까?](basics.md#address)
 
-[직접 실습 사진 18장](../practice/README.md)
+[STEP 0-3 · LISTEN이 보이면 로그인까지 성공한 걸까?](basics.md#listen)
 
-### [2부 · Codex가 실행한 자동화 실습 해설](automation.md)
+[STEP 0-4 · 터미널에 입력한 글자는 누가 실행할까?](basics.md#shell)
 
-환경 변수 5개 → 대체 앱 부팅 → Bash 코드 읽기 → 프로세스와 포트 장애 → 자원 계산 → cron → 통계와 로그 보존
+[STEP 0-5 · 왜 내가 만든 파일도 다른 계정에서는 안 보일까?](basics.md#access)
 
-[실제 출력 원문과 Linux 터미널 재생 캡처 8장](../practice/session/README.md)
+[STEP 0-6 · 앱이 돌아가는지 어떻게 자동으로 확인할까?](basics.md#monitor)
 
-### [3부 · 정답을 접어 둔 복습 14문제](quiz.md)
+### 01　환경과 네트워크
 
-먼저 소리 내어 답한 뒤 정답을 펼친다. 마지막에는 장애와 정상 출력을 비교하며 1분 동안 설명해 본다.
+Windows 명령과 Ubuntu 명령을 구분하고 SSH 연결을 확인한다.
 
-## 더 공부할 때
+[STEP 1-1 · Docker 상태와 이미지 확인](step-a.md#s1-1)
 
-- [기초 개념과 영상 강의](../README.md)
-- [미션 환경 구성 명령어](../mission/README.md)
-- [발표 대본과 평가 19문항](../mission/발표.md)
+[STEP 2-1 · Ubuntu 안에서 내 위치 확인](step-a.md#s2-1)
 
-공식 앱을 확보하지 못해 후속 실습에서는 대체 앱을 썼다. 용량과 기간 시험은 임시 파일, 임계값 시험은 모의 입력을 사용했다.
+[STEP 3-1 · 실습 도구 준비](step-a.md#s3-1)
+
+[STEP 4-1 · SSH 설정 파일 편집](step-a.md#s4-1)
+
+[STEP 4-2 · 설정값과 실제 수신 구분](step-a.md#s4-2)
+
+[STEP 5-1 · UFW 방화벽](step-a.md#s5-1)
+
+### 02　계정과 권한
+
+같은 파일을 누가 읽고 쓸 수 있는지 예측한다.
+
+[STEP 6-1 · 계정과 그룹 생성](step-b.md#s6-1)
+
+[STEP 7-1 · 보조 그룹 연결](step-b.md#s7-1)
+
+[STEP 8-1 · 환경 변수로 디렉터리 만들기](step-b.md#s8-1)
+
+[STEP 9-1 · 소유자와 그룹 지정](step-b.md#s9-1)
+
+[STEP 9-2 · 숫자로 권한 읽기](step-b.md#s9-2)
+
+[STEP 9-3 · 실행 경로에 SetGID 적용](step-b.md#s9-3)
+
+[STEP 9-4 · 공유 폴더와 민감 경로 설정](step-b.md#s9-4)
+
+[STEP 9-5 · 기본 ACL 적용 전 확인](step-b.md#s9-5)
+
+[STEP 9-6 · 새로 만드는 파일에 기본 ACL 적용](step-b.md#s9-6)
+
+[STEP 9-7 · 상속 규칙 검증](step-b.md#s9-7)
+
+[STEP 9-8 · 권한 문자열의 s와 + 해석](step-b.md#s9-8)
+
+[STEP 9-9 · 실제 사용자별 접근 권한 테스트](step-b.md#s9-9)
+
+### 03　앱 실행과 자동 점검
+
+정상·경고·실패를 구분하고 수치의 의미를 설명한다.
+
+[STEP 10-1 · 환경 변수와 실행 권한](step-c.md#s10-1)
+
+[STEP 11-1 · 대체 앱 부팅 확인](step-c.md#s11-1)
+
+[STEP 12-1 · monitor.sh의 프로세스와 포트 검사](step-c.md#s12-1)
+
+[STEP 12-2 · 방화벽 조회와 자원 경고](step-c.md#s12-2)
+
+[STEP 13-1 · CPU·메모리·디스크 수치 추출](step-c.md#s13-1)
+
+### 04　자동 실행과 로그 관리
+
+기록이 늘어나는지 확인하고 오래된 파일의 행방을 설명한다.
+
+[STEP 14-1 · 매분 실행과 실제 로그 증가](step-d.md#s14-1)
+
+[STEP 15-1 · 통계 보고서 확인](step-d.md#s15-1)
+
+[STEP 16-1 · 로그 기록과 회전](step-d.md#s16-1)
+
+[STEP 16-2 · 기간별 압축과 만료](step-d.md#s16-2)
+
+---
+
+[영상과 시간표](../README.md#videos) · [공식 앱 설치 가이드](../mission/README.md) · [교재 작성법](method.md) · [작성 양식](template.md)
+
+공식 앱 부팅은 미검증 상태다. 실습의 대체 앱과 임시 시험 결과는 [검증 내역](review.md)에서 구분한다.

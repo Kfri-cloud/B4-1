@@ -1,5 +1,7 @@
 # B4-1 실습 노트 · 환경 변수부터 자동 점검까지
 
+[실습 지도](../../study/README.md) · [출력 해석](../../study/trace.md) · [코드 읽기](../../study/automation.md)
+
 **2026-12-30 · Ubuntu 22.04.5 LTS · b4-1 · UTC 기준**
 
 [직접 진행한 01~08단계](../README.md)에 이어 사용자의 요청으로 Codex가 같은 컨테이너에서 Docker CLI로 실행했다. 화면은 저장한 원문을 별도 Linux Xterm에서 재생한 캡처다. 창 제목의 REPLAY는 이 구분을 나타낸다. [이전 격리 환경의 수행 내역서](../../mission/수행내역서.md)와 실행 시점이 다르다.

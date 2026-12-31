@@ -1,9 +1,12 @@
 # Docker · Ubuntu · SSH · UFW
 
-**처음 공부한다면** · [STEP 0 · TCP가 뭔가요?](basics.md#tcp) → [IP와 포트 읽기](basics.md#address) → [LISTEN과 방화벽 구분](basics.md#listen)
+**01 / 04　·　환경과 네트워크**　Windows 명령과 Ubuntu 명령을 구분하고 SSH 연결을 확인한다.
+
+[용어 기초](basics.md#shell) · [옵션과 기호](symbols.md) · [출력 읽기](trace.md)
 
 [공부방](README.md) · [영어 풀이 사전](commands.md) · [1부 요약](hands-on.md) · [다음 →](step-b.md)
 
+> [!NOTE]
 > PowerShell 표시가 없는 실행 명령은 실습용 Ubuntu의 root 셸 기준이다. 초기 설정을 이미 마쳤다면 조회 단계로 이동한다. 코드 발췌와 설정 내용은 읽기용이다.
 
 [STEP 1-1 Docker 상태와 이미지 확인](#s1-1)
@@ -22,17 +25,19 @@
 
 ## STEP 1-1. Docker 상태와 이미지 확인
 
+**먼저 생각하기**　Docker 이미지가 보이면 이미 실행 중일까?
+
 **Docker**는 프로그램을 서로 구분된 환경에서 실행하게 도와주는 도구다. **이미지**는 실행에 필요한 파일을 담은 원본이고 **컨테이너**는 그 원본으로 만든 실행 환경이다. 여기서는 Windows 안에서 Ubuntu를 사용한다. **PowerShell**은 Windows 명령을 해석하는 프로그램이고, Ubuntu에서는 **Bash**가 같은 역할을 한다.
 
 Windows PowerShell에서 실습 환경이 이미 있는지 확인한다.
 
-> **TCP부터 이해하기** · 프로그램끼리 데이터를 주고받는 약속을 **프로토콜**이라고 한다. **TCP(Transmission Control Protocol, 전송 제어 프로토콜)**는 먼저 연결을 맺고, 빠진 부분이 있으면 다시 보내서 상대 프로그램이 보낸 순서대로 데이터를 읽도록 하는 규칙이다. [입력한 pwd에서 w가 빠진다면?](basics.md#tcp)
+> <strong>TCP부터 이해하기</strong> · 프로그램끼리 데이터를 주고받는 약속을 <strong>프로토콜</strong>이라고 한다. <strong>TCP(Transmission Control Protocol, 전송 제어 프로토콜)</strong>는 먼저 연결을 맺고, 빠진 부분이 있으면 다시 보내서 상대 프로그램이 보낸 순서대로 데이터를 읽도록 하는 규칙이다. [입력한 pwd에서 w가 빠진다면?](basics.md#tcp)
 >
-> 이번에는 Windows에서 접속을 요청하는 프로그램이 **클라이언트**, Ubuntu 안에서 기다리는 프로그램이 **서버**다. **SSH(Secure Shell, 보안 셸)**는 컴퓨터에 원격으로 로그인해 명령을 실행하는 통신 방식이다.
+> 이번에는 Windows에서 접속을 요청하는 프로그램이 <strong>클라이언트</strong>, Ubuntu 안에서 기다리는 프로그램이 <strong>서버</strong>다. <strong>SSH(Secure Shell, 보안 셸)</strong>는 컴퓨터에 원격으로 로그인해 명령을 실행하는 통신 방식이다.
 >
 > **IP 주소와 포트는 어떻게 다를까?**
 >
-> 같은 컴퓨터에서 SSH와 앱을 동시에 실행하면 어디로 연결할지 어떻게 구별할까? **IP(Internet Protocol, 인터넷 프로토콜)**는 데이터를 목적지로 보내기 위한 규칙이다. **IP 주소**는 네트워크에서 접속할 위치를, **포트**는 그 주소에서 연결할 서비스의 번호를 나타낸다. 이 실습에서는 두 서비스 모두 TCP를 쓴다.
+> 같은 컴퓨터에서 SSH와 앱을 동시에 실행하면 어디로 연결할지 어떻게 구별할까? <strong>IP(Internet Protocol, 인터넷 프로토콜)</strong>는 데이터를 목적지로 보내기 위한 규칙이다. <strong>IP 주소</strong>는 네트워크에서 접속할 위치를, <strong>포트</strong>는 그 주소에서 연결할 서비스의 번호를 나타낸다. 이 실습에서는 두 서비스 모두 TCP를 쓴다.
 >
 > - `127.0.0.1:20022` → 내 Windows에서 SSH로 접속할 때 쓰는 주소
 > - `127.0.0.1:15034` → 같은 컴퓨터에서 실습 앱에 연결할 때 쓰는 주소
@@ -40,6 +45,8 @@ Windows PowerShell에서 실습 환경이 이미 있는지 확인한다.
 > **Docker 포트 연결**을 왼쪽부터 읽어 보자. `-p 127.0.0.1:20022:20022`에서 첫 번째 20022는 Windows가 받는 포트, 두 번째는 컨테이너에 전달할 포트다. 두 번호는 달라도 된다. 예를 들어 `127.0.0.1:30022:20022`로 만들었다면 Windows에서는 30022로 접속하고 컨테이너 안의 SSH는 여전히 20022에서 기다린다.
 >
 > **휴대폰에서 같은 주소를 쓰면?** 127.0.0.1은 명령을 실행하는 기기 자신을 가리킨다. 휴대폰에서 입력하면 휴대폰 자신을 찾는다.
+
+**표준 입력**은 프로그램이 글을 받아들이는 기본 통로다. 보통 키보드로 입력한다. **터미널**은 그 입력과 결과를 볼 수 있는 창이다.
 
 ### ① Docker가 응답하는지 확인
 
@@ -51,7 +58,7 @@ docker ps -a
 docker images
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -61,9 +68,12 @@ docker images
 | `-a` | 중지된 컨테이너까지 목록에 포함하는 옵션이다. |
 | `images` | **저장된 이미지 조회** · images (이미지들)<br>컴퓨터에 저장된 이미지 목록을 출력하는 Docker 하위 명령어다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 ubuntu:22.04가 images에 있어도 실행 중이라는 뜻은 아니다. ps 결과에서 b4-1의 STATUS가 Up이면 ③으로 간다.
+
+> [!TIP]
+> b4-1이 이미 있다면 ②를 건너뛰고 ③으로 이동한다. 이름이 겹친다고 기존 컨테이너를 지울 필요가 없다.
 
 ### ② 새 실습 환경 만들기 · 최초 한 번만
 
@@ -73,7 +83,7 @@ ubuntu:22.04가 images에 있어도 실행 중이라는 뜻은 아니다. ps 결
 docker run -it --name b4-1 --cap-add=NET_ADMIN -p 127.0.0.1:20022:20022 -p 127.0.0.1:15034:15034 ubuntu:22.04 /bin/bash
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -90,7 +100,7 @@ docker run -it --name b4-1 --cap-add=NET_ADMIN -p 127.0.0.1:20022:20022 -p 127.0
 | `ubuntu:22.04` | 사용할 이미지 이름은 ubuntu이고 버전 태그는 22.04다. |
 | `/bin/bash` | **셸 명령 해석과 실행** · Bourne-Again SHell (Bourne 셸의 이름을 활용한 말장난)<br>컨테이너가 시작될 때 실행할 Bash 셸의 절대 경로다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 root@…:/#가 보이면 Ubuntu에 들어온 상태다. 이때는 바로 STEP 2-1로 간다. 이미지 이름이 빠지면 requires at least 1 argument가 뜬다.
 
@@ -102,7 +112,7 @@ root@…:/#가 보이면 Ubuntu에 들어온 상태다. 이때는 바로 STEP 2-
 docker exec -it b4-1 /bin/bash
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -112,15 +122,26 @@ docker exec -it b4-1 /bin/bash
 | `b4-1` | 작업할 기존 컨테이너의 이름이다. |
 | `/bin/bash` | **셸 명령 해석과 실행** · Bourne-Again SHell (Bourne 셸의 이름을 활용한 말장난)<br>새로 실행할 Bash 프로그램의 위치다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 Exited라면 PowerShell에서 `docker start b4-1`을 먼저 실행한다. [서비스 재시작 확인 순서](../practice/session/README.md)도 참고한다.
+
+<details>
+<summary>정답 확인 · Docker 이미지가 보이면 이미 실행 중일까?</summary>
+
+이미지는 시작에 필요한 원본이다. docker ps -a의 STATUS가 Up인지 확인한다. Exited는 중지된 상태다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s2-1)
 
 ---
 
 <a id="s2-1"></a>
 
 ## STEP 2-1. Ubuntu 안에서 내 위치 확인
+
+**먼저 생각하기**　현재 위치가 /home인데 ls -al /을 실행하면 어느 곳이 보일까?
 
 [기초부터 보기 · 터미널과 셸, 옵션과 인자, 절대·상대 경로](basics.md#shell)
 
@@ -136,7 +157,7 @@ pwd
 ls -al /
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -147,7 +168,7 @@ ls -al /
 | `-l` | 권한, 소유자, 그룹, 크기, 수정 시각 등을 길게 표시하는 옵션이다. 소문자 엘을 쓴다. |
 | `/` | Linux의 최상위 디렉터리를 뜻하는 경로다. 여기서는 ls가 조회할 대상이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 실습에서는 root와 /가 출력됐다. 목록의 첫 글자 d는 디렉터리, l은 심볼릭 링크다. /home은 사용자 홈을 모아 놓는 곳이다.
 
@@ -160,7 +181,7 @@ cat /etc/os-release
 uname -m
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -169,15 +190,28 @@ uname -m
 | `uname` | **시스템 정보 조회** · Unix name (유닉스 이름으로 기억하는 표현)<br>커널 이름과 하드웨어 종류 등 시스템 정보를 출력하는 명령어다. |
 | `-m` | 컴퓨터의 하드웨어 아키텍처만 출력하도록 지정한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [실습 화면](../practice/images/01-ubuntu.png)에서 Ubuntu 22.04.5 LTS를 확인했다. x86_64는 아키텍처다. /ect 대신 /etc로 입력해야 한다.
+
+<details>
+<summary>정답 확인 · 현재 위치가 /home인데 ls -al /을 실행하면 어느 곳이 보일까?</summary>
+
+마지막 인자 /가 조회 대상이므로 최상위 디렉터리가 보인다. 현재 위치는 바뀌지 않는다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s3-1)
 
 ---
 
 <a id="s3-1"></a>
 
 ## STEP 3-1. 실습 도구 준비
+
+**먼저 생각하기**　which sshd가 경로를 출력하면 접속도 가능할까?
+
+프로그램과 설치에 필요한 정보를 한 묶음으로 만든 것을 **패키지**라고 한다. 내려받는 곳이 패키지 저장소다. 식당의 메뉴판을 새로 받는 일이 update라면 실제 주문이 install에 해당한다.
 
 새로운 Ubuntu 컨테이너를 준비할 때 쓴 명령이다. 이미 설치했다면 ②만 확인한다.
 
@@ -190,7 +224,7 @@ apt update
 DEBIAN_FRONTEND=noninteractive apt install -y openssh-server sudo ufw acl cron nano procps iproute2 unzip util-linux python3
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -211,7 +245,7 @@ DEBIAN_FRONTEND=noninteractive apt install -y openssh-server sudo ufw acl cron n
 | `util-linux` | 여러 작업이 동시에 파일을 수정하지 않도록 잠그는 flock 등을 설치한다. |
 | `python3` | **Python 코드 실행** · Python 3 (파이썬 언어의 3번째 주요 버전)<br>실습용 대체 앱을 실행할 Python 3 인터프리터를 설치한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 업그레이드할 수 있는 패키지가 있다는 안내는 설치 실패를 의미하지 않는다. 설치가 끝나고 프롬프트가 돌아오면 다음으로 간다.
 
@@ -223,7 +257,7 @@ DEBIAN_FRONTEND=noninteractive apt install -y openssh-server sudo ufw acl cron n
 which sshd sudo ufw getfacl cron nano ps ss unzip flock python3
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -231,15 +265,26 @@ which sshd sudo ufw getfacl cron nano ps ss unzip flock python3
 | `sshd` | **SSH 접속 처리** · Secure Shell daemon (보안 셸 연결을 기다리는 백그라운드 프로그램)<br>SSH 연결을 받는 서버 프로그램의 이름이다. 여기서는 which의 검색 대상이다. |
 | `ss` | **포트와 소켓 상태** · socket statistics (소켓 통계)<br>네트워크 소켓을 조회하는 명령어의 이름이다. 여기서는 실행하지 않고 경로만 찾는다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 각 이름 사이를 띄운다. [도구 확인 화면](../practice/images/02-tools.png)에서 sshd는 /usr/sbin/sshd다. 경로가 나오는 것만으로 실행 중인지 알 수는 없다.
+
+<details>
+<summary>정답 확인 · which sshd가 경로를 출력하면 접속도 가능할까?</summary>
+
+실행 파일의 위치까지만 알 수 있다. 프로세스와 수신 포트는 STEP 4-2에서 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s4-1)
 
 ---
 
 <a id="s4-1"></a>
 
 ## STEP 4-1. SSH 설정 파일 편집
+
+**먼저 생각하기**　root의 SSH 로그인을 막았는데 컨테이너에서 root가 보이는 이유는?
 
 기존 설정을 보관하고 두 줄을 수정한 과정이다. 설정이 끝난 환경에서는 4-2부터 확인한다.
 
@@ -254,7 +299,7 @@ cp -n /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
 nano /etc/ssh/sshd_config
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -264,7 +309,7 @@ nano /etc/ssh/sshd_config
 | `/etc/ssh/sshd_config.bak` | 수정 전 내용을 보관할 백업 파일 이름이다. 확장자 .bak은 백업을 알아보기 위한 관례다. |
 | `nano` | **파일 편집** · GNU nano (텍스트 편집기 이름)<br>터미널 안에서 파일을 열고 수정하는 텍스트 편집 명령어다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 실습 당시 cp에 재실습용 보호 옵션 -n을 더했다. nano의 Ctrl+W로 Port를 찾고 줄 앞의 #을 제거한다.
 
@@ -277,7 +322,7 @@ Port 20022
 PermitRootLogin no
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -286,15 +331,26 @@ PermitRootLogin no
 | `PermitRootLogin` | SSH를 통해 root로 직접 로그인할 수 있는지 정하는 설정 항목이다. |
 | `no` | 앞의 PermitRootLogin에 지정해 root의 SSH 직접 로그인을 차단하는 값이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 이 두 줄은 Bash에 입력하지 않는다. nano에서 Ctrl+O → Enter → Ctrl+X 순서로 저장 후 종료한다. [저장 결과](../practice/images/03-config.png)
+
+<details>
+<summary>정답 확인 · root의 SSH 로그인을 막았는데 컨테이너에서 root가 보이는 이유는?</summary>
+
+Docker 콘솔은 SSH 로그인을 거치지 않는다. 접속 경로가 다르다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s4-2)
 
 ---
 
 <a id="s4-2"></a>
 
 ## STEP 4-2. 설정값과 실제 수신 구분
+
+**먼저 생각하기**　sshd -T에 20022가 보이면 실행 중인 서버도 그 포트를 쓸까?
 
 [기초부터 보기 · 소켓과 LISTEN, IPv4와 IPv6](basics.md#listen)
 
@@ -314,7 +370,7 @@ sshd -t
 sshd -T | grep -E '^(port|permitrootlogin) '
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -330,7 +386,7 @@ sshd -T | grep -E '^(port|permitrootlogin) '
 | `^` | 정규식에서 한 줄의 시작 위치를 뜻한다. |
 | `(port\|permitrootlogin)` | 두 설정 이름 중 하나와 일치하면 선택한다. 닫는 괄호 뒤 공백까지 확인해 비슷한 이름을 제외한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 소문자 -t는 성공하면 보통 조용하다. 대문자 -T 결과는 port 20022와 permitrootlogin no다. 따옴표 안의 세로줄은 선택, 밖의 세로줄은 파이프다.
 
@@ -342,7 +398,7 @@ sshd -T | grep -E '^(port|permitrootlogin) '
 ss -tulnp
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -353,15 +409,26 @@ ss -tulnp
 | `-n` | 주소와 포트를 이름으로 변환하지 않고 숫자로 표시한다. |
 | `-p` | 권한이 허용하는 범위에서 소켓을 사용하는 프로세스 이름과 PID를 표시한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [실측 화면](../practice/images/04-listen.png)의 0.0.0.0:20022와 [::]:20022는 IPv4와 IPv6다. 처음 설치해 sshd가 없는 상태에서만 문법 검사 성공 후 `/usr/sbin/sshd`로 시작하고 다시 확인한다. 실제 root 원격 로그인 거부 시도는 기록에 없다.
+
+<details>
+<summary>정답 확인 · sshd -T에 20022가 보이면 실행 중인 서버도 그 포트를 쓸까?</summary>
+
+설정 해석 결과다. 실행 중인 sshd가 쓰는 포트는 ss에서 LISTEN 행과 프로그램 이름을 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s5-1)
 
 ---
 
 <a id="s5-1"></a>
 
 ## STEP 5-1. UFW 방화벽
+
+**먼저 생각하기**　15034/tcp가 허용된 상태에서 앱을 끄면 무엇이 사라질까?
 
 Docker 콘솔에서 사용한 초기 설정이다. 원격 접속 중인 다른 서버에 그대로 적용하지 않는다.
 
@@ -388,7 +455,7 @@ ufw allow 15034/tcp
 ufw show added
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -402,7 +469,7 @@ ufw show added
 | `15034/tcp` | 앱용 15034번 TCP 포트를 규칙의 대상으로 지정한다. |
 | `show added` | **사용자 규칙 조회** · show added rules (추가한 규칙 보기)<br>사용자가 추가한 규칙을 표시하는 UFW 하위 명령이다. 활성화 전에도 확인할 수 있다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 활성화 전에 [두 규칙](../practice/images/06-rules.png)을 확인한다. 같은 포트를 두 번 등록할 필요가 없다.
 
@@ -415,7 +482,7 @@ ufw enable
 ufw status verbose
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -424,10 +491,15 @@ ufw status verbose
 | `status` | **방화벽 상태 조회** · status (현재 상태)<br>방화벽의 활성 여부와 적용된 규칙을 출력하는 UFW 하위 명령이다. |
 | `verbose` | 기본 정책과 로깅 설정 등 추가 정보까지 표시하도록 지정한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [실측](../practice/images/07-ufw.png)에서 active, deny (incoming), allow (outgoing)을 확인했다. (v6)는 IPv6 규칙이다. 15034는 허용했어도 앱을 띄우기 전까지 수신 목록에 나타나지 않는다.
 
----
+<details>
+<summary>정답 확인 · 15034/tcp가 허용된 상태에서 앱을 끄면 무엇이 사라질까?</summary>
 
-[공부방](README.md) · [영어 풀이 사전](commands.md) · [1부 요약](hands-on.md) · [다음 →](step-b.md)
+방화벽 규칙은 남고 앱의 수신 소켓이 사라진다.
+
+</details>
+
+[목차](README.md)　·　[다음 장 →](step-b.md)

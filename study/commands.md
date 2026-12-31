@@ -1,5 +1,7 @@
 # 명령어 한 줄 사전
 
+[명령어 뒤에 오는 옵션과 기호는 여기서 찾기 →](symbols.md)
+
 **처음 공부한다면** · [STEP 0 · TCP가 뭔가요?](basics.md#tcp) → [IP와 포트 읽기](basics.md#address) → [LISTEN과 방화벽 구분](basics.md#listen)
 
 [공부방으로 돌아가기](README.md)

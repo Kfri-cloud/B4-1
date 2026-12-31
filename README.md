@@ -1,26 +1,38 @@
-# B4-1 · 컴퓨터가 알아서 자기 상태를 점검하게 만들기
+# B4-1　·　Linux 서버가 제대로 동작하는지 확인하기
 
-[명령어 상세 교재 · STEP 1~16](study/README.md) · [사용자별 접근 권한 테스트](study/step-b.md#s9-9)
+**처음이라면 [STEP 0 · TCP부터 배우기](study/basics.md#tcp)**　／　[전체 교재](study/README.md)　／　[발표 준비](mission/발표.md)
 
-**[공부 자료 · 직접 실습, 자동화 코드 해설, 복습 14문제](study/README.md)**
+앱이 실행 중인데도 접속되지 않을 수 있다. 이 미션에서는 **누가 접근할 수 있는지**, **앱이 연결을 받는지**, **점검 결과가 매분 남는지**를 직접 확인한다.
 
-[후속 실습 09~16 · 환경 변수, 앱 기동, cron 실측, 로그 관리](practice/session/README.md)
+| 지금 하고 싶은 일 | 시작할 곳 |
+|---|---|
+| 📖 개념부터 공부하기 | [기초 → 실습 → 복습](study/README.md) |
+| 💻 내 PC에서 이어 하기 | [기존 Docker로 돌아가기](study/step-a.md#s1-1) |
+| 🔍 실행 결과 읽기 | [직접 실습 18장](practice/README.md) · [후속 검증 8장](practice/session/README.md) |
+| 🧩 코드가 낯설 때 | [기호 사전](study/symbols.md) · [한 줄이 기록되기까지](study/trace.md) |
+| 🎤 평가 준비하기 | [19문항별 복습](study/review.md) · [모범 답변](mission/평가표.md) |
 
-[직접 실습 기록 · 명령어와 캡처 18장](practice/README.md)
+> [!IMPORTANT]
+> 부팅과 자동 점검은 **연습용 대체 앱**으로 확인했다. 공식 앱 부팅은 아직 검증하지 않았다. 처음 공부할 때는 설치 없이도 출력 원문으로 따라갈 수 있다.
 
-[19문항 답변과 확인 자료](mission/평가표.md) · [격리 시험 출력](mission/시험기록.md)
+[강의 계획](#videos) · [미션 체크리스트](#mission) · [제출 자료](#submit) · [보너스](#bonus)
 
-Linux를 처음 접하는 사람을 위한 **40시간 학습 로드맵**입니다. Ubuntu에서 제공된 앱을 실행하고, Bash로 상태를 점검해 매분 로그를 남기는 것이 목표입니다.
+<details>
+<summary>공식 파일이 있거나 별도 실습 환경을 준비할 때</summary>
 
-[필수 실습 체크리스트](#mission) · [제출 자료](#submit) · [보너스](#bonus)
+[새 Ubuntu 가상 머신용 가이드](mission/README.md) · [격리 시험용 컨테이너](mission/lab/README.md) · [수행 내역서](mission/수행내역서.md)
 
-## 미션 실습 자료
+GitHub의 **Code → Download ZIP**으로 저장소를 내려받는다. 공식 `agent-app.zip`은 별도로 제공받아 압축을 푼 저장소의 mission 폴더에 넣는다. 기존 b4-1 컨테이너를 복습한다면 이 설치 과정을 건너뛴다.
 
-[실습 가이드](mission/README.md) · [monitor.sh](mission/monitor.sh) · [report.sh](mission/report.sh) · [수행 내역서 양식](mission/수행내역서.md)
+[모니터링 코드](mission/monitor.sh) · [통계 코드](mission/report.sh) · [보존 코드](mission/retention.sh) · [모의 시험](mission/시험기록.md)
 
-GitHub에서 **Code → Download ZIP**을 선택하고 압축을 푼 뒤 `mission` 폴더에 미션 페이지의 `agent-app.zip`을 넣고 시작한다. 공식 앱이 없다면 [격리 실습](mission/lab/README.md)을 따른다. [Ubuntu 실측 기록](mission/수행내역서.md)은 대체 서비스로 얻은 결과이며 공식 앱 부팅은 아직 검증하지 못했다.
+</details>
+
+<a id="videos"></a>
 
 ## 학습 목차
+
+**40시간은 실습을 포함한 권장 학습 시간**이다. 영상 길이의 합과는 다르다.
 
 | 학습 범위 | 권장 시간 |
 |---|---:|
@@ -227,7 +239,7 @@ crontab의 다섯 시간 필드는 분·시·일·월·요일 순서다. 별표 
 아래는 환경 변수 설정 예시다. 실제 설치 위치에 맞춰 첫 줄을 조정한다.
 
 ```bash
-export AGENT_HOME=/home/agent-admin/agent-app
+export AGENT_HOME=/opt/agent-app
 export AGENT_PORT=15034
 export AGENT_UPLOAD_DIR="$AGENT_HOME/upload_files"
 export AGENT_KEY_PATH="$AGENT_HOME/api_keys/t_secret.key"
@@ -261,7 +273,7 @@ export AGENT_LOG_DIR=/var/log/agent-app
 - [ ] agent-admin의 crontab에 매분 실행을 등록하고 1~2분 뒤 자동 기록을 확인한다.
 
 ```cron
-* * * * * /home/agent-admin/agent-app/bin/monitor.sh
+* * * * * /opt/agent-app/bin/monitor.sh
 ```
 
 <a id="submit"></a>

@@ -1,7 +1,12 @@
 # 계정 · 그룹 · 사용자별 권한 테스트
 
+**02 / 04　·　계정과 권한**　같은 파일을 누가 읽고 쓸 수 있는지 예측한다.
+
+[용어 기초](basics.md#access) · [옵션과 기호](symbols.md) · [출력 읽기](trace.md)
+
 [공부방](README.md) · [영어 풀이 사전](commands.md) · [← 이전](step-a.md) · [다음 →](step-c.md)
 
+> [!NOTE]
 > PowerShell 표시가 없는 실행 명령은 실습용 Ubuntu의 root 셸 기준이다. 초기 설정을 이미 마쳤다면 조회 단계로 이동한다. 코드 발췌와 설정 내용은 읽기용이다.
 
 [STEP 6-1 계정과 그룹 생성](#s6-1)
@@ -32,6 +37,8 @@
 
 ## STEP 6-1. 계정과 그룹 생성
 
+**먼저 생각하기**　홈 폴더가 만들어지면 공유 그룹에도 속할까?
+
 [기초부터 보기 · 인증과 권한, rwx 읽기](basics.md#access)
 
 새 컨테이너에서 최초 한 번만 수행한다. 이미 생성한 경우 7-1의 ②로 이동한다.
@@ -48,7 +55,7 @@ groupadd agent-core
 grep '^agent-' /etc/group
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -59,7 +66,7 @@ grep '^agent-' /etc/group
 | `^agent-` | 줄 맨 앞에 agent-가 있는 경우만 고르는 정규식이다. |
 | `/etc/group` | 이 컴퓨터의 로컬 그룹 정보가 기록된 파일이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 agent -common처럼 띄우면 -common을 옵션으로 인식한다. already exists면 해당 이름을 조회해 보고 다시 추가하지 않는다. 실제 생성 순서에 따라 그룹 번호는 달라진다.
 
@@ -74,7 +81,7 @@ useradd -m -s /bin/bash agent-test
 grep '^agent-' /etc/passwd
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -88,15 +95,26 @@ grep '^agent-' /etc/passwd
 | `agent-test` | 공유 폴더 접근과 민감 경로 차단을 확인할 테스트 계정 이름이다. |
 | `/etc/passwd` | 사용자 이름, UID, 기본 그룹 번호, 홈 경로, 셸 등을 저장하는 파일이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [계정 화면](../practice/images/08-passwd.png)의 agent-dev:x:1001:1003::/home/agent-dev:/bin/bash에서 1001은 사용자 번호, 1003은 기본 그룹 번호다.
+
+<details>
+<summary>정답 확인 · 홈 폴더가 만들어지면 공유 그룹에도 속할까?</summary>
+
+홈 생성과 그룹 가입은 별도 작업이다. id로 보조 그룹을 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s7-1)
 
 ---
 
 <a id="s7-1"></a>
 
 ## STEP 7-1. 보조 그룹 연결
+
+**먼저 생각하기**　test가 core에 들어 있다면 어느 작업부터 멈출까?
 
 사용자에게 필요한 업무별 권한을 추가한다.
 
@@ -110,7 +128,7 @@ usermod -aG agent-common,agent-core agent-dev
 usermod -aG agent-common agent-test
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -120,7 +138,7 @@ usermod -aG agent-common agent-test
 | `agent-common,agent-core` | 관리자와 개발자를 두 그룹에 추가하기 위해 그룹 이름을 쉼표로 연결한 값이다. |
 | `agent-test` | 세 번째 명령에서 변경할 계정이다. 이 사용자는 common에만 추가한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 -a를 빼면 기존 보조 그룹 목록이 바뀔 수 있다. test는 common에만 추가한다. 기존 로그인 셸에는 새 그룹이 바로 반영되지 않을 수 있다.
 
@@ -135,7 +153,7 @@ id agent-test
 getent group agent-core
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -147,15 +165,26 @@ getent group agent-core
 | `group` | getent에서 그룹 정보를 찾아보도록 지정하는 데이터베이스 이름이다. |
 | `agent-core` | 두 번째 인자로 지정한 검색 대상 그룹이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [id 출력](../practice/images/09-id.png)과 [그룹 목록](../practice/images/10-group.png)을 비교한다. 세 명 모두 common이고 admin과 dev만 core다.
+
+<details>
+<summary>정답 확인 · test가 core에 들어 있다면 어느 작업부터 멈출까?</summary>
+
+민감 파일을 배치하기 전에 그룹 구성을 재확인한다. 세 계정 모두 common, 관리자와 개발자만 core다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s8-1)
 
 ---
 
 <a id="s8-1"></a>
 
 ## STEP 8-1. 환경 변수로 디렉터리 만들기
+
+**먼저 생각하기**　export를 했는데 폴더가 없다면?
 
 경로를 변수에 한 번 저장해 반복 입력과 오타를 줄인다.
 
@@ -168,7 +197,7 @@ export AGENT_HOME=/opt/agent-app
 echo "$AGENT_HOME"
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -180,7 +209,7 @@ echo "$AGENT_HOME"
 | `$AGENT_HOME` | Bash가 이 자리를 변수에 저장된 실제 값으로 바꾸도록 하는 표현이다. |
 | `"` | 변수 값에 공백이 있어도 하나의 인자로 전달하도록 감싸는 큰따옴표다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 /opt/agent-app이 출력되면 다음으로 간다. 변수를 설정한 것만으로 디렉터리가 생성되지는 않는다. 새 셸을 열었으면 다시 확인한다.
 
@@ -197,7 +226,7 @@ ls -al "$AGENT_HOME"
 ls -ld /var/log/agent-app
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -210,15 +239,26 @@ ls -ld /var/log/agent-app
 | `/var/log/agent-app` | 앱의 동작과 점검 결과를 기록할 로그 디렉터리 경로다. |
 | `-ld` | 상세 정보 표시 옵션 -l과 디렉터리 자체를 조회하는 -d를 결합한 옵션이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 처음 root로 만들면 소유자와 그룹이 root로 보인다. 다음 단계에서 역할에 맞게 바꾼다.
+
+<details>
+<summary>정답 확인 · export를 했는데 폴더가 없다면?</summary>
+
+변수 대입은 이름과 값을 연결한다. 폴더 생성은 mkdir이 한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-1)
 
 ---
 
 <a id="s9-1"></a>
 
 ## STEP 9-1. 소유자와 그룹 지정
+
+**먼저 생각하기**　chown으로 소유자를 바꾸면 숫자 권한도 원하는 값으로 설정될까?
 
 파일 관리 담당자와 함께 사용할 그룹을 지정한다.
 
@@ -234,7 +274,7 @@ chown agent-admin:agent-core /opt/agent-app/api_keys
 chown agent-admin:agent-core /var/log/agent-app
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -245,15 +285,28 @@ chown agent-admin:agent-core /var/log/agent-app
 | `agent-admin:agent-common` | upload_files의 소유자를 관리자로, 그룹을 agent-common으로 정한다. |
 | `agent-admin:agent-core` | 키와 로그 디렉터리의 소유자를 관리자로, 그룹을 agent-core로 정한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 이 명령에는 -R이 없다. 지정한 디렉터리 자체에 적용되며 기존 내부 파일의 소유자는 그대로다.
+
+<details>
+<summary>정답 확인 · chown으로 소유자를 바꾸면 숫자 권한도 원하는 값으로 설정될까?</summary>
+
+일반적인 읽기·쓰기·실행 비트는 chmod로 지정한다. 소유자와 권한을 따로 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-2)
 
 ---
 
 <a id="s9-2"></a>
 
 ## STEP 9-2. 숫자로 권한 읽기
+
+[권한 숫자 만들기](symbols.md#permission) · [파일 한 줄 해독](trace.md#access)
+
+**먼저 생각하기**　디렉터리에서 실행 권한이 필요한 이유는?
 
 왼쪽부터 소유자, 그룹, 그 외 사용자 순으로 권한을 더한다.
 
@@ -266,7 +319,7 @@ chmod 750 /opt/agent-app
 ls -ld /opt/agent-app
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -277,15 +330,26 @@ ls -ld /opt/agent-app
 | `0` | 마지막 자리다. 기타 사용자의 모든 권한을 제외한다. |
 | `/opt/agent-app` | 접근 권한을 변경할 대상 디렉터리다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 drwxr-x---에서 d는 디렉터리다. r은 이름 목록 읽기, w는 항목 추가·삭제에 필요한 쓰기, x는 경로를 통과하는 권한이다. 파일을 만들려면 대상 디렉터리에서 w와 x가 필요하다.
+
+<details>
+<summary>정답 확인 · 디렉터리에서 실행 권한이 필요한 이유는?</summary>
+
+폴더 안에 있는 이름을 찾아 경로를 따라갈 때 x가 필요하다. 상위 디렉터리도 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-3)
 
 ---
 
 <a id="s9-3"></a>
 
 ## STEP 9-3. 실행 경로에 SetGID 적용
+
+**먼저 생각하기**　bin의 2750이 새 스크립트의 실행까지 보장할까?
 
 **SetGID(Set Group ID, 그룹 ID 설정)** · 여기서 ID는 대상을 구별하는 식별 번호다. 디렉터리에 이 설정을 켜면 그 안에서 새로 만든 파일은 부모 디렉터리의 그룹을 이어받는다.
 
@@ -299,7 +363,7 @@ drwxr-x---에서 d는 디렉터리다. r은 이름 목록 읽기, w는 항목 �
 chmod 2750 /opt/agent-app/bin
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -309,15 +373,26 @@ chmod 2750 /opt/agent-app/bin
 | `5` | core 그룹이 목록을 조회하고 경로를 통과하도록 허용한다. |
 | `0` | 그 외 사용자에게 디렉터리 접근을 허용하지 않는다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 새로 생성하는 파일은 bin의 그룹인 agent-core를 물려받는다. 스크립트 파일 자체의 실행 권한은 별도로 설정한다.
+
+<details>
+<summary>정답 확인 · bin의 2750이 새 스크립트의 실행까지 보장할까?</summary>
+
+앞의 2는 새 파일에 부모 그룹을 상속한다. 실행 비트는 파일 자체에서 따로 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-4)
 
 ---
 
 <a id="s9-4"></a>
 
 ## STEP 9-4. 공유 폴더와 민감 경로 설정
+
+**먼저 생각하기**　같은 2770인데 왜 test는 upload_files만 쓸까?
 
 권한 숫자가 같아도 소속 그룹에 따라 접근 대상이 달라진다.
 
@@ -331,7 +406,7 @@ chmod 2770 /opt/agent-app/api_keys
 chmod 2770 /var/log/agent-app
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -341,15 +416,26 @@ chmod 2770 /var/log/agent-app
 | `api_keys` | agent-core가 소유 그룹이므로 테스트 계정은 접근할 수 없다. |
 | `/var/log/agent-app` | 키 폴더와 동일하게 agent-core 구성원끼리 공유하는 로그 경로다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 같은 숫자만 보고 세 계정이 모든 경로에 접근한다고 해석하지 않는다. [권한 화면](../practice/images/12-permissions.png)에서 그룹 열도 함께 본다.
+
+<details>
+<summary>정답 확인 · 같은 2770인데 왜 test는 upload_files만 쓸까?</summary>
+
+두 폴더의 소유 그룹이 다르다. test는 common에만 속한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-5)
 
 ---
 
 <a id="s9-5"></a>
 
 ## STEP 9-5. 기본 ACL 적용 전 확인
+
+**먼저 생각하기**　그룹은 맞는데 새 파일에 쓸 수 없다면?
 
 공유 디렉터리 자체의 권한과 새 파일의 권한을 구분한다.
 
@@ -363,7 +449,7 @@ chmod 2770 /var/log/agent-app
 getfacl -p /opt/agent-app/upload_files
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -373,15 +459,26 @@ getfacl -p /opt/agent-app/upload_files
 | `group::` | 출력에서 소유 그룹에 부여한 권한을 보여 주는 항목이다. |
 | `other::` | 출력에서 그 외 사용자의 권한을 보여 주는 항목이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 default로 시작하는 줄이 있으면 이미 기본 ACL이 지정된 상태다. SetGID는 그룹을 정하지만 그룹 쓰기 권한까지 보장하지 않는다.
+
+<details>
+<summary>정답 확인 · 그룹은 맞는데 새 파일에 쓸 수 없다면?</summary>
+
+파일의 그룹 쓰기 비트와 ACL을 본다. SetGID만으로 쓰기 권한은 정해지지 않는다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-6)
 
 ---
 
 <a id="s9-6"></a>
 
 ## STEP 9-6. 새로 만드는 파일에 기본 ACL 적용
+
+**먼저 생각하기**　기본 ACL을 추가하면 어제 만든 파일도 바뀔까?
 
 여러 사용자가 만든 파일에 다른 그룹원이 이어 쓸 수 있게 한다.
 
@@ -395,7 +492,7 @@ setfacl -m d:u::rwx,d:g::rwx,d:o::--- /opt/agent-app/api_keys
 setfacl -m d:u::rwx,d:g::rwx,d:o::--- /var/log/agent-app
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -407,15 +504,26 @@ setfacl -m d:u::rwx,d:g::rwx,d:o::--- /var/log/agent-app
 | `o::---` | 그 외 사용자에게는 어떤 권한도 기본으로 부여하지 않는다. |
 | `,` | 여러 ACL 항목을 공백 없이 한 인자로 구분하는 기호다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 기존 파일의 권한은 그대로다. 새 파일도 프로그램이 생성할 때 요청한 범위 안에서만 권한을 받는다.
+
+<details>
+<summary>정답 확인 · 기본 ACL을 추가하면 어제 만든 파일도 바뀔까?</summary>
+
+기본 ACL은 이후 생성되는 항목에 적용된다. 기존 파일은 현재 권한을 따로 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-7)
 
 ---
 
 <a id="s9-7"></a>
 
 ## STEP 9-7. 상속 규칙 검증
+
+**먼저 생각하기**　기본 ACL이 rwx인데 새 파일이 rw-인 이유는?
 
 세 경로 모두 기본 ACL이 저장됐는지 확인한다.
 
@@ -429,7 +537,7 @@ getfacl -p /opt/agent-app/api_keys
 getfacl -p /var/log/agent-app
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -439,15 +547,26 @@ getfacl -p /var/log/agent-app
 | `default:group::rwx` | 새 항목의 소유 그룹에 상속할 기본 권한을 보여 주는 출력이다. |
 | `default:other::---` | 새 항목의 기타 사용자에게 권한을 주지 않는다는 출력이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [ACL 출력](../practice/images/13-acl.png)에서 owner와 group도 확인한다. upload_files만 agent-common이다.
+
+<details>
+<summary>정답 확인 · 기본 ACL이 rwx인데 새 파일이 rw-인 이유는?</summary>
+
+생성 프로그램이 요청한 권한이 상한이다. 일반적인 touch는 실행 권한을 요청하지 않는다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-8)
 
 ---
 
 <a id="s9-8"></a>
 
 ## STEP 9-8. 권한 문자열의 s와 + 해석
+
+**먼저 생각하기**　그룹 자리에 소문자 s 대신 대문자 S라면?
 
 권한이 문자로 어떻게 표시되는지 직접 비교한다.
 
@@ -460,7 +579,7 @@ ls -al /opt/agent-app
 ls -ld /var/log/agent-app
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -471,15 +590,26 @@ ls -ld /var/log/agent-app
 | `s` | 그룹 실행 자리에 소문자 s가 있으면 실행 권한과 SetGID가 모두 켜져 있다는 뜻이다. |
 | `+` | 이 실습에서는 기본 ACL이 추가됐다는 표시다. 세부 규칙은 getfacl로 확인한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [실측 화면](../practice/images/14-flags.png)의 drwxrws---+에서 소유자와 그룹은 모두 rwx다. 마지막 ---는 기타 사용자의 접근 차단이다.
+
+<details>
+<summary>정답 확인 · 그룹 자리에 소문자 s 대신 대문자 S라면?</summary>
+
+SetGID는 켜져 있지만 그룹 실행 비트가 꺼진 상태다. 디렉터리라면 그룹의 경로 통과를 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s9-9)
 
 ---
 
 <a id="s9-9"></a>
 
 ## STEP 9-9. 실제 사용자별 접근 권한 테스트
+
+**먼저 생각하기**　Permission denied와 No such file은 같은 통과 증거일까?
 
 이제 우리가 설정한 권한이 의도대로 동작하는지 확인해 보자. 아래는 처음 실습한 순서다. 기존 test.txt가 있다면 ④부터 읽거나 ①`④의 이름을 모두 test2.txt로 바꾼다.
 
@@ -491,7 +621,7 @@ ls -ld /var/log/agent-app
 sudo -u agent-admin touch /opt/agent-app/upload_files/test.txt
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -502,7 +632,7 @@ sudo -u agent-admin touch /opt/agent-app/upload_files/test.txt
 | `/opt/agent-app/upload_files/` | 세 계정이 함께 사용할 공유 디렉터리의 절대 경로다. |
 | `test.txt` | 새로 만들 파일 이름이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 아무 메시지 없이 프롬프트가 돌아올 수 있다. ②에서 생성 여부를 확인한다. touch는 기존 파일 내용을 지우지 않는다.
 
@@ -514,7 +644,7 @@ sudo -u agent-admin touch /opt/agent-app/upload_files/test.txt
 ls -l /opt/agent-app/upload_files/test.txt
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -524,7 +654,7 @@ ls -l /opt/agent-app/upload_files/test.txt
 | `agent-admin` | 출력에서 파일을 만든 소유자를 나타낸다. |
 | `agent-common` | 출력에서 부모 디렉터리로부터 물려받은 소유 그룹을 나타낸다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [생성 직후 화면](../practice/images/15-file.png)에서 크기는 0바이트다. 기본 ACL이 rwx여도 touch는 일반 파일에 실행 권한을 요청하지 않아 660이 됐다.
 
@@ -537,7 +667,7 @@ sudo -u agent-dev bash -c 'echo "Hello Dev" >> /opt/agent-app/upload_files/test.
 sudo -u agent-test bash -c 'echo "Hello Test" >> /opt/agent-app/upload_files/test.txt'
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -551,7 +681,7 @@ sudo -u agent-test bash -c 'echo "Hello Test" >> /opt/agent-app/upload_files/tes
 | `echo` | **문자열 출력** · echo (메아리처럼 되돌려 주다)<br>지정한 문자열을 한 줄로 출력하는 명령어다. |
 | `>>` | 표준 출력을 기존 파일 끝에 덧붙이는 기호다. 여기서는 대상 사용자의 Bash가 파일을 연다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [입력 화면](../practice/images/16-write.png)처럼 리다이렉션까지 따옴표 안에 둔다. 밖에 두면 현재 root 셸이 파일을 열어 실제 사용자의 쓰기 권한을 검증할 수 없다.
 
@@ -563,14 +693,14 @@ sudo -u agent-test bash -c 'echo "Hello Test" >> /opt/agent-app/upload_files/tes
 cat /opt/agent-app/upload_files/test.txt
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
 | `cat` | **파일 내용 출력** · concatenate (순서대로 이어 붙이다)<br>파일 내용을 읽어 화면에 출력하는 명령어다. |
 | `test.txt` | 앞 단계에서 두 사용자가 각각 한 줄을 추가한 파일이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [결과 화면](../practice/images/17-content.png)과 비교한다. 아래처럼 두 줄이 남아야 한다. 두 번째 명령에서 >를 썼다면 첫 줄이 사라진다.
 
@@ -588,7 +718,7 @@ sudo -u agent-test ls /opt/agent-app/api_keys
 sudo -u agent-test ls /var/log/agent-app
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -599,10 +729,15 @@ sudo -u agent-test ls /var/log/agent-app
 | `api_keys` | 테스트 계정이 읽을 수 없어야 하는 키 보관 폴더다. |
 | `/var/log/agent-app` | 테스트 계정이 읽을 수 없어야 하는 로그 디렉터리의 절대 경로다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 두 경로에서 모두 **Permission denied**가 나오면 목록 조회 차단에 성공했다. [실제 거부 화면](../practice/images/18-denied.png)과 비교한다. No such file or directory라면 경로 오타나 디렉터리 존재 여부부터 확인한다.
 
----
+<details>
+<summary>정답 확인 · Permission denied와 No such file은 같은 통과 증거일까?</summary>
 
-[공부방](README.md) · [영어 풀이 사전](commands.md) · [← 이전](step-a.md) · [다음 →](step-c.md)
+전자는 접근 거부다. 후자는 파일이나 경로를 찾지 못한 결과이므로 권한 검증으로 쓸 수 없다.
+
+</details>
+
+[목차](README.md)　·　[다음 장 →](step-c.md)

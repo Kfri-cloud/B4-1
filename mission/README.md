@@ -1,5 +1,10 @@
 # B4-1 실습 가이드
 
+> [!IMPORTANT]
+> **이 문서는 공식 앱을 준비한 새 Ubuntu 가상 머신용이다.** 기존 Windows Docker에서 공부한다면 [기존 컨테이너 절차](../study/step-a.md#s1-1)를 따른다. [두 환경의 명령과 경로 차이](../study/trace.md#where)를 먼저 확인한다.
+
+[VM 명령어와 기호 해설](../study/symbols.md#vm) · [서버 점검 순서](../study/trace.md) · [19문항 지도](../study/review.md)
+
 **[공부 자료 · 직접 실습, 자동화 코드 해설, 복습 14문제](../study/README.md)**
 
 [4분 30초 발표 대본과 19문항 답변](발표.md) · [발표 화면 HTML](발표.html)
@@ -94,6 +99,8 @@ sudo -u agent-test ls /var/log/agent-app
 
 ## 4. 앱과 스크립트 배치
 
+**왜 위에서 751을 썼을까?** 기존 Docker 실습은 750이다. 이 VM 절차에서는 앱 그룹 밖의 일반 사용자도 정확한 경로로 current 링크를 조회할 수 있도록 상위 폴더에 통과 권한 1만 추가했다. 목록을 읽는 권한은 없고 키와 로그 디렉터리에는 별도 제한이 적용된다.
+
 아래 명령은 제공 파일명이 미션 안내와 같은 경우에 사용한다. src가 비어 있으면 실제 파일명과 아키텍처를 먼저 확인한다.
 
 ```bash
@@ -168,7 +175,7 @@ sudo -u agent-admin tail -n 3 /var/log/agent-app/monitor.log
 
 ## 6. 매분 실행
 
-`sudo -u agent-admin crontab -e`에서 기존 줄을 유지하고 아래 한 줄만 추가한다. 경로가 절대경로라 로그인 셸의 환경 변수가 필요 없다.
+`sudo -u agent-admin crontab -e`에서 기존 줄을 유지하고 아래 한 줄만 추가한다. 절대 경로로 파일을 지정하고 monitor.sh가 자체 PATH와 로그 경로를 정하므로 이 점검에는 로그인 셸의 AGENT_HOME이 필요 없다. 앱 기동 시에는 환경 설정을 따로 읽는다.
 
 ```cron
 * * * * * /opt/agent-app/bin/monitor.sh

@@ -1,7 +1,12 @@
 # 환경 변수 · 앱 부팅 · 모니터링
 
+**03 / 04　·　앱 실행과 자동 점검**　정상·경고·실패를 구분하고 수치의 의미를 설명한다.
+
+[용어 기초](basics.md#monitor) · [옵션과 기호](symbols.md) · [출력 읽기](trace.md)
+
 [공부방](README.md) · [영어 풀이 사전](commands.md) · [← 이전](step-b.md) · [다음 →](step-d.md)
 
+> [!NOTE]
 > PowerShell 표시가 없는 실행 명령은 실습용 Ubuntu의 root 셸 기준이다. 초기 설정을 이미 마쳤다면 조회 단계로 이동한다. 코드 발췌와 설정 내용은 읽기용이다.
 
 [STEP 10-1 환경 변수와 실행 권한](#s10-1)
@@ -18,6 +23,11 @@
 
 ## STEP 10-1. 환경 변수와 실행 권한
 
+> [!IMPORTANT]
+> **9단계 다음에 env.sh가 없다면** 아직 파일을 배치하지 않은 상태일 수 있다. 9단계에서는 폴더와 권한을 만들었고, [후속 실습에서 준비 코드로 생성한 파일](../practice/session/scripts/prepare.sh)을 여기서 읽는다. 이미 배치된 실습 환경을 조회하는 장이다. 새 환경은 [환경별 준비 경로](trace.md#where)를 선택한다.
+
+**먼저 생각하기**　새 창에서 AGENT_HOME이 비었으면 설치가 지워졌을까?
+
 [기초부터 보기 · 변수와 환경 변수의 차이](basics.md#shell)
 
 이후는 Codex가 같은 컨테이너에서 진행한 작업이다. 이미 배치한 대체 앱 환경에서 조회하는 순서다.
@@ -32,7 +42,7 @@
 sudo -u agent-admin bash -c 'source /opt/agent-app/env.sh && env | grep "^AGENT_" | sort'
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -49,7 +59,7 @@ sudo -u agent-admin bash -c 'source /opt/agent-app/env.sh && env | grep "^AGENT_
 | `^AGENT_` | AGENT_로 시작하는 줄만 찾는 검색 패턴이다. |
 | `sort` | **입력 줄 정렬** · sort (순서대로 정렬하다)<br>입력받은 줄을 정렬해 출력하는 명령어다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [실측 원문](../practice/session/logs/10-environment.txt)에서 AGENT_HOME, AGENT_KEY_PATH, AGENT_LOG_DIR, AGENT_PORT, AGENT_UPLOAD_DIR 다섯 줄을 찾는다. 이 Bash가 끝나면 바깥 root 셸에 값이 추가되지는 않는다. [설정 생성 코드](../practice/session/scripts/prepare.sh)
 
@@ -61,7 +71,7 @@ sudo -u agent-admin bash -c 'source /opt/agent-app/env.sh && env | grep "^AGENT_
 stat -c '%a %U %G %n' /opt/agent-app/env.sh /opt/agent-app/bin/monitor.sh
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -72,9 +82,18 @@ stat -c '%a %U %G %n' /opt/agent-app/env.sh /opt/agent-app/bin/monitor.sh
 | `%G` | 소유 그룹 이름을 출력한다. |
 | `%n` | 조회한 파일의 경로와 이름을 출력한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 env.sh는 640 root agent-core, monitor.sh는 750 agent-dev agent-core다. admin은 그룹 권한으로 설정을 읽고 스크립트를 실행한다.
+
+<details>
+<summary>정답 확인 · 새 창에서 AGENT_HOME이 비었으면 설치가 지워졌을까?</summary>
+
+저장한 파일과 현재 셸의 변수는 별개다. 새 셸에서 env.sh를 읽었는지 확인한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s11-1)
 
 ---
 
@@ -82,7 +101,12 @@ env.sh는 640 root agent-core, monitor.sh는 750 agent-dev agent-core다. admin�
 
 ## STEP 11-1. 대체 앱 부팅 확인
 
+**먼저 생각하기**　다섯 줄이 OK여도 왜 ss를 한 번 더 볼까?
+
 공식 앱을 확보하지 못해 [실습용 Python 앱](../mission/lab/agent_app.py)으로 검증했다. 공식 앱의 부팅 통과 여부는 남아 있다.
+
+> [!WARNING]
+> **먼저 ②에서 상태를 조회한다.** ①은 대체 앱 파일과 환경을 이미 준비했고 앱이 꺼진 경우에만 쓴다. 기존 부팅 로그를 덮어쓴다.
 
 ### ① 앱이 멈춰 있을 때만 시작 · PowerShell
 
@@ -92,7 +116,7 @@ env.sh는 640 root agent-core, monitor.sh는 750 agent-dev agent-core다. admin�
 docker exec -d -u agent-admin -w /opt/agent-app b4-1 bash -c 'source env.sh && exec python3 ./agent_app.py > /var/log/agent-app/lab-boot.log 2>&1'
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -111,7 +135,7 @@ docker exec -d -u agent-admin -w /opt/agent-app b4-1 bash -c 'source env.sh && e
 | `>` | 표준 출력을 파일로 보낸다. 같은 파일이 있으면 이전 내용을 지운 뒤 쓴다. |
 | `2>&1` | 표준 오류인 2번을 현재 표준 출력인 1번과 같은 목적지로 보낸다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 기존 부팅 로그를 덮어쓰므로 복습할 때는 아래 조회부터 한다. 안쪽 exec는 Bash 프로세스를 앱으로 교체한다. -d 명령이 끝났다는 것만으로 기동 성공은 알 수 없다.
 
@@ -124,7 +148,7 @@ cat /var/log/agent-app/lab-boot.log
 ss -ltnp 'sport = :15034'
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -137,15 +161,26 @@ ss -ltnp 'sport = :15034'
 | `sport` | ss에서 로컬 포트를 기준으로 검색하는 조건 이름이다. |
 | `:15034` | 검색할 포트 번호를 15034로 제한한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [부팅 원문](../practice/session/logs/12-boot.txt)에서 계정 → 환경 변수 → 실습 키와 업로드 경로 → 포트 확보 → 로그 쓰기가 모두 [OK]였다. 이후 Agent READY (lab substitute)와 0.0.0.0:15034, PID 4314를 확인했다.
+
+<details>
+<summary>정답 확인 · 다섯 줄이 OK여도 왜 ss를 한 번 더 볼까?</summary>
+
+앱이 검사 직후 종료될 수도 있다. 지금도 15034를 수신하는 프로세스인지 대조한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s12-1)
 
 ---
 
 <a id="s12-1"></a>
 
 ## STEP 12-1. monitor.sh의 프로세스와 포트 검사
+
+**먼저 생각하기**　다른 프로그램이 15034를 쓰고 있으면?
 
 [기초부터 보기 · 프로세스와 종료 코드](basics.md#monitor)
 
@@ -161,7 +196,7 @@ ss -ltnp 'sport = :15034'
 pid=$(pgrep -u "$(id -u)" -o -f "$pattern") || fail 'Agent process missing'
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -177,7 +212,7 @@ pid=$(pgrep -u "$(id -u)" -o -f "$pattern") || fail 'Agent process missing'
 | `\|\|` | 앞 명령이 실패한 경우에만 뒤의 명령을 실행한다. |
 | `fail` | **오류 표시와 종료** · fail (실패하다)<br>오류 메시지를 표준 오류에 기록하고 종료 코드 1로 스크립트를 끝내는 사용자 정의 함수다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 root로 모니터를 실행하면 root 소유 프로세스를 찾는다. 실제 앱이 agent-admin으로 실행됐으므로 모니터도 같은 계정으로 실행한다.
 
@@ -190,7 +225,7 @@ ports=$(ss -H -ltn 'sport = :15034') || fail 'ss failed'
 [[ -n "$ports" ]] || fail 'TCP 15034 not listening'
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -206,7 +241,7 @@ ports=$(ss -H -ltn 'sport = :15034') || fail 'ss failed'
 | `]]` | Bash 조건식의 끝을 나타낸다. |
 | `\|\|` | 조회 명령이 실패하거나 소켓 목록이 비었을 때 각각 오류 처리를 실행한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [장애 원문](../practice/session/logs/11-failures.txt)에서 프로세스 없음과 PID 4304가 있지만 포트가 닫힌 경우 모두 exit 1이다. 두 검사만으로는 같은 PID가 포트를 소유하는지 보장할 수 없어 11-1의 ss 결과와 대조한다.
 
@@ -219,7 +254,7 @@ sudo -u agent-admin /opt/agent-app/bin/monitor.sh
 echo "$?"
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -230,9 +265,18 @@ echo "$?"
 | `echo` | **문자열 출력** · echo (메아리처럼 되돌려 주다)<br>뒤에 전달된 값을 화면에 출력하는 명령어다. |
 | `$?` | 방금 실행한 명령의 종료 상태를 담는 Bash 특수 변수다. 0은 성공을 뜻한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 두 명령 사이에 다른 명령을 입력하지 않는다. [정상 기록](../practice/session/logs/12-boot.txt)의 normal exit=0과 비교한다. 자동 증가 시험 중에는 수동 실행을 섞지 않는다.
+
+<details>
+<summary>정답 확인 · 다른 프로그램이 15034를 쓰고 있으면?</summary>
+
+두 검사가 독립적이라 잘못 통과할 수 있다. ss에 표시된 PID와 앱 PID를 대조한다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s12-2)
 
 ---
 
@@ -240,7 +284,9 @@ echo "$?"
 
 ## STEP 12-2. 방화벽 조회와 자원 경고
 
-**임계값(threshold)**은 주의가 필요한지 판단하기 위해 정한 경계다. 이 점검에서는 CPU 사용률이 정확히 20%이면 경고하지 않고 20.1%이면 경고한다. 정해진 선을 넘은 것과 앱이 멈춘 것은 구분한다.
+**먼저 생각하기**　CPU가 20.0%에서 20.1%가 되면?
+
+<strong>임계값(threshold)</strong>은 주의가 필요한지 판단하기 위해 정한 경계다. 이 점검에서는 CPU 사용률이 정확히 20%이면 경고하지 않고 20.1%이면 경고한다. 정해진 선을 넘은 것과 앱이 멈춘 것은 구분한다.
 
 앱이 동작하는 동안 위험 신호도 함께 기록할 수 있도록 상태를 분류한다.
 
@@ -252,7 +298,7 @@ echo "$?"
 sudo -u agent-admin sudo -n /usr/sbin/ufw status
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -264,7 +310,7 @@ sudo -u agent-admin sudo -n /usr/sbin/ufw status
 | `/usr/sbin/ufw` | **방화벽 규칙 관리** · Uncomplicated Firewall (사용하기 간편한 방화벽)<br>방화벽 설정과 상태를 관리하는 ufw 프로그램의 절대 경로다. |
 | `status` | **방화벽 상태 조회** · status (현재 상태)<br>방화벽의 활성 여부와 현재 규칙을 출력하는 UFW 하위 명령어다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 active가 정상이다. inactive와 조회 권한 오류는 서로 다른 경고다. [준비 코드](../practice/session/scripts/prepare.sh)는 이 조회 명령만 비밀번호 없이 허용하고 visudo로 검사했다.
 
@@ -278,7 +324,7 @@ check MEM "$mem" 10
 check DISK_USED "$disk" 80
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -293,15 +339,28 @@ check DISK_USED "$disk" 80
 | `DISK_USED` | 루트 파일시스템 사용률을 나타내는 지표 이름이다. |
 | `80` | 디스크 사용률이 80%를 초과할 때 경고한다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 [모의 시험](../practice/session/logs/14-thresholds.txt)에서 20.0%는 CPU 경고가 없고 20.1%는 경고한다. 초과 시 경고를 출력해도 수치 기록은 계속한다. 경고 문구 자체는 monitor.log 수치 행에 포함되지 않는다.
+
+<details>
+<summary>정답 확인 · CPU가 20.0%에서 20.1%가 되면?</summary>
+
+초과 조건을 만족해 경고한다. 다른 검사가 정상이면 로그를 계속 남긴다.
+
+</details>
+
+[목차](README.md)　·　[다음 단계 ↓](#s13-1)
 
 ---
 
 <a id="s13-1"></a>
 
 ## STEP 13-1. CPU·메모리·디스크 수치 추출
+
+[먼저 숫자를 대입해 계산하기](symbols.md#awk)
+
+**먼저 생각하기**　CPU 0.2%는 앱 혼자 쓴 비율일까?
 
 [기초부터 보기 · CPU·MEM·DISK의 측정 대상](basics.md#monitor)
 
@@ -315,7 +374,7 @@ PID는 앱을 식별하는 값이고 아래 세 수치는 환경 전체에서 �
 awk 'NR==1 {for(i=2;i<=9;i++) t+=$i; printf "%.0f %.0f\n",t,$5+$6}' /proc/stat
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -328,7 +387,7 @@ awk 'NR==1 {for(i=2;i<=9;i++) t+=$i; printf "%.0f %.0f\n",t,$5+$6}' /proc/stat
 | `$5+$6` | 다섯째 열 idle과 여섯째 열 iowait의 시간을 더한다. |
 | `/proc/stat` | **파일 속성 조회** · status (상태)<br>커널이 기록한 CPU 누적 시간 등 시스템 통계를 읽을 수 있는 경로다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 출력된 두 숫자는 퍼센트가 아니다. 스크립트는 1초 뒤 다시 읽는다. 전체 증가량 500, 유휴 증가량 450이라면 (500−450)÷500×100 = 10%다.
 
@@ -340,7 +399,7 @@ awk 'NR==1 {for(i=2;i<=9;i++) t+=$i; printf "%.0f %.0f\n",t,$5+$6}' /proc/stat
 awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{if(t>0 && a!="") print 100*(t-a)/t}' /proc/meminfo
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -355,7 +414,7 @@ awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{if(t>0 && a!="") print 100*(t
 | `a` | 사용 가능한 메모리 용량을 저장하는 변수다. |
 | `100*(t-a)/t` | 전체 용량에서 사용 가능한 용량을 빼고 전체로 나눈 뒤 퍼센트로 바꾼다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 전체가 1000이고 이용 가능량이 930이면 7%다. 실제 monitor.sh는 소수점 첫째 자리로 표시한다.
 
@@ -368,7 +427,7 @@ df -P /
 df -P / | awk 'NR==2{sub(/%$/,"",$5);print $5}'
 ```
 
-**명령어 설명**
+**구성별 의미**
 
 | 구성 | 의미 |
 |---|---|
@@ -383,10 +442,15 @@ df -P / | awk 'NR==2{sub(/%$/,"",$5);print $5}'
 | `sub` | **첫 일치 부분 치환** · substitute (바꾸다)<br>여기서는 다섯째 열 끝의 퍼센트 기호를 빈 문자열로 바꾸는 awk 함수다. |
 | `print` | **값 출력** · print (출력하다)<br>가공한 다섯째 열을 화면에 출력하는 awk 구문이다. |
 
-**결과 읽기**
+**🔎 결과 읽기**
 
 첫 명령이 2%를 표시했다면 둘째 출력은 2다. 숫자로 임계값을 비교한 뒤 로그에 %를 붙인다.
 
----
+<details>
+<summary>정답 확인 · CPU 0.2%는 앱 혼자 쓴 비율일까?</summary>
 
-[공부방](README.md) · [영어 풀이 사전](commands.md) · [← 이전](step-b.md) · [다음 →](step-d.md)
+이 코드는 /proc/stat의 전체 집계 행을 읽는다. 특정 앱의 사용률을 구한 값이 아니다.
+
+</details>
+
+[목차](README.md)　·　[다음 장 →](step-d.md)
