@@ -1,5 +1,7 @@
 # B4-1 · 컴퓨터가 알아서 자기 상태를 점검하게 만들기
 
+**[공부 자료 · 직접 실습, 자동화 코드 해설, 복습 14문제](study/README.md)**
+
 [후속 실습 09~16 · 환경 변수, 앱 기동, cron 실측, 로그 관리](practice/session/README.md)
 
 [직접 실습 기록 · 명령어와 캡처 18장](practice/README.md)
