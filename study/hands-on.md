@@ -1,5 +1,11 @@
 # 1부 · 직접 입력한 명령으로 배우는 Linux
 
+**명령어를 한 줄씩 배우는 상세 교재**
+
+- [STEP 1~5 · Docker와 SSH, 방화벽](step-a.md)
+- [STEP 6~9 · 계정과 권한](step-b.md)
+- [STEP 9-9 · 실제 사용자별 접근 권한 테스트](step-b.md#s9-9)
+
 [공부방](README.md) · [실습 사진 18장](../practice/README.md)
 
 ## 1. 지금 명령을 어디에 입력하고 있지?

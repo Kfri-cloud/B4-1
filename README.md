@@ -1,5 +1,7 @@
 # B4-1 · 컴퓨터가 알아서 자기 상태를 점검하게 만들기
 
+[명령어 상세 교재 · STEP 1~16](study/README.md) · [사용자별 접근 권한 테스트](study/step-b.md#s9-9)
+
 **[공부 자료 · 직접 실습, 자동화 코드 해설, 복습 14문제](study/README.md)**
 
 [후속 실습 09~16 · 환경 변수, 앱 기동, cron 실측, 로그 관리](practice/session/README.md)
