@@ -1,5 +1,7 @@
 # B4-1 · 함께 공부한 Linux 실습 노트
 
+[STUDY 작성법과 완성 예시](method.md) · [새 실습 작성 양식과 점검표](template.md)
+
 [명령어 48개 · 영어 원형과 한국어 뜻, 핵심 동작 찾기](commands.md)
 
 **네트워크 개념 먼저 보기** · [IP와 포트](step-a.md#s1-1) → [SSH](step-a.md#s4-1) → [TCP와 LISTEN](step-a.md#s4-2) → [방화벽과 실제 연결](step-a.md#s5-1)
