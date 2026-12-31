@@ -1,5 +1,7 @@
 # B4-1 · 함께 공부한 Linux 실습 노트
 
+**네트워크 개념 먼저 보기** · [IP와 포트](step-a.md#s1-1) → [SSH](step-a.md#s4-1) → [TCP와 LISTEN](step-a.md#s4-2) → [방화벽과 실제 연결](step-a.md#s5-1)
+
 **명령어를 한 줄씩 배우는 상세 교재**
 
 - [STEP 1~5 · Docker와 SSH, 방화벽](step-a.md)
